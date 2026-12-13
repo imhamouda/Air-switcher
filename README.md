@@ -1,11 +1,10 @@
-* The AirSwitcher project 
+### The AirSwitcher project 
 
 AirSwitcher is a Linux command-line tool for 802.11 (Wi-Fi) frame capture and analysis. It puts a wireless interface into monitor mode and decodes management, control, and data frames in real time 
 its on  v0.1-alpha — actively in development.
 
 ---
-
-* ATTENTION:
+### ATTENTION:
 
 - Air Switcher needs to kill some processes like NetworkManager, wpa_supplicant... in order to make a clear path for the monitor mode changing 
 - AirSwitcher is built for **educational purposes and authorized security research only**.
@@ -13,15 +12,14 @@ its on  v0.1-alpha — actively in development.
 
 ---
 
-* LIMITATIONS:
+### LIMITATIONS:
 
 - 2.4 GHz only for now — no 5 GHz/6 GHz channel support yet
 - Channel 13–14 legality varies by country; verify local regulations before use
 - Tested primarily on interfaces using `ath9k`/`rtl` family drivers; other chipsets may behave differently
 - No packet injection support 
 - You cant write the sniffed packets in a .cap file (ill add that soon)
-
-* GOOD THINGS:
+### GOOD THINGS:
     
 - It has a user friendly 802.11 packet visualisation so even when you're a beginner you can understand it
 - All the management frames and control frames are defined by name , the data frames are not all defined but the DHCP , 4 ways handshake and some data types are absolutely defined 
@@ -34,7 +32,7 @@ its on  v0.1-alpha — actively in development.
 chmod +x AIO.sh
 ./AIO.sh
 ```
-* Thats it :)
+Thats it :)
 
 ### Some features i may add soon 
 
