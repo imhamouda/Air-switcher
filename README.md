@@ -34,7 +34,7 @@ its on  v0.1-alpha — actively in development.
 chmod +x AIO.sh
 ./AIO.sh
 ```
-*Thats it :)
+* Thats it :)
 
 ### Some features i may add soon 
 
