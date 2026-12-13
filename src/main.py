@@ -5,33 +5,26 @@ import ctypes
 import threading
 import time
 import shutil
+from main_ext.Banner import print_banner
+from main_ext.Managed_mode import managed_mode
+from main_ext.Monitor_mode import monitor_mode
+from main_ext.Proc_killer import killing_proc
+
 Solution = True
 color_azrag = "\033[34m"
 color_akhthar = "\033[92m"
 color_idk = "\033[93m"
 color_red = "\033[91m"
+color_purple = "\033[35m"
 normal = "\033[0m"
-peak = r"""
-   _____  .__        _________       .__  __         .__                  
-  /  _  \ |__|______/   _____/_  _  _|__|/  |_  ____ |  |__   ___________ 
- /  /_\  \|  \_  __ \_____  \\ \/ \/ /  \   __\/ ___\|  |  \_/ __ \_  __ \
-/    |    \  ||  | \/        \\     /|  ||  | \  \___|   Y  \  ___/|  | \/
-\____|__  /__||__| /_______  / \/\_/ |__||__|  \___  >___|  /\___  >__|   
-        \/                 \/                      \/     \/     \/       
-        """
-def print_banner():
-    terminal_width = shutil.get_terminal_size().columns
-    print(color_azrag, end="")
-    for line in peak.splitlines():
-        print(line.center(terminal_width))
-    print(normal, end="")
 
 def main():
     is_running = True
     while is_running:
         subprocess.run(["clear"])
         print(f"{color_akhthar}--- WELCOME ---{normal}".center(125))
-        print(f"{color_idk}Welcome to AirSwitcher v0.1-alpha{normal}")
+        print(f"{color_idk}Welcome to AirSwitcher v0.2-alpha{normal}")
+        print(f"{color_purple}Developed by imhamouda{normal}")
         print_banner()
         range1 = 0
         ready_to_go = []
@@ -120,58 +113,34 @@ def main():
             print(f"{color_red}[-] You dont have {Choice} wireless interfaces , try again{normal}\n")
             input(f"{color_akhthar}[+] Press Enter to continue...{normal}")
         except KeyboardInterrupt:
-            print(f"\n{color_akhthar}[+] Exiting AirSwitcher v0.1-alpha script...{normal}\n")
+            print(f"\n{color_akhthar}[+] Exiting AirSwitcher v0.2-alpha script...{normal}\n")
             is_running = False
             return
         except ValueError:
             print(f"{color_red}[-] Type your wireless card number\n{normal}")
             input(f"{color_akhthar}[+] Press Enter to continue...{normal}")
         except EOFError:
-            print(f"\n{color_akhthar}[+] Exiting AirSwitcher v0.1-alpha script...{normal}\n")
+            print(f"\n{color_akhthar}[+] Exiting AirSwitcher v0.2-alpha script...{normal}\n")
             is_running = False
         except OSError:
             print(f"{color_red}[-] Path error , go check path for libsniffer-test.so , it should be in /Air-Switcher/build{normal}")
             input(f"{color_akhthar}[+] Press Enter to continue...{normal}")
-          
-        
-def killing_proc():
-    processes = ["NetworkManager" , "wpa_supplicant" , "dhclient" , "avahi-deamon" , "dhcpcd" , "systemd-network"] 
-    for proc in processes:
-        subprocess.run(["sudo" , "killall" , proc] ,
-        stdout = subprocess.DEVNULL , 
-        stderr = subprocess.DEVNULL )
-    return f"{color_akhthar}[+] Finished killing processes{normal}\n"
-
-def monitor_mode(interface):
-    subprocess.run(["sudo" , "ip" , "link" , "set" , interface , "down"] , check=True)
-    subprocess.run(["sudo" , "iw", "dev" , interface , "set" , "type" , "monitor"] , check=True) 
-    subprocess.run(["sudo" , "ip" , "link" , "set" , interface , "up"], check=True)
-    return f"{color_akhthar}[+] {interface} set to monitor mode\n{normal}"
-
-def managed_mode(interface):
-    processes = ["NetworkManager" , "wpa_supplicant" , "avahi-daemon" , "systemd-networkd"]
-    subprocess.run(["sudo" , "ip" , "link" , "set" , interface , "down"] , check=True)
-    subprocess.run(["sudo" , "iw" , "dev" , interface , "set" , "type" , "managed"] , check=True)
-    subprocess.run(["sudo", "ip", "link", "set", interface, "up"], check=True)
-    for proc in processes:
-        subprocess.run(["sudo" , "systemctl" , "start" , proc])
-    return f"{color_akhthar}[+] {interface} set to managed mode{normal}"
-
+            
+                      
 def channel_hopper_ahhhh(interface , stop_event):
     channel = 1
     global Solution
-    while Solution:
-        while not stop_event.is_set():
-            subprocess.run(
-                ["sudo" , "-n" , "iw" , "dev" , interface , "set" , "channel" , str(channel)],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                timeout=1
-            )
-            channel += 1
-            if channel > 12:
-                channel = 1
-            time.sleep(0.3)
+    while Solution and not stop_event.is_set():
+        subprocess.run(
+            ["sudo" , "-n" , "iw" , "dev" , interface , "set" , "channel" , str(channel)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=1
+        )
+        channel += 1
+        if channel > 12:
+            channel = 1
+        time.sleep(0.1)
 
 def channel_specifier(channel , interface):
     subprocess.run(["sudo" , "-n" , "iw" , "dev" , interface , "set" , "channel" , str(channel)],
@@ -212,7 +181,7 @@ def sniff_until_stopped(interface: str):
     stop_event.set()
     _lib.stop_capture()
     capture_thread.join()
-    hopper_thread_nigga.join(timeout = 2)
+    hopper_thread_nigga.join()
 
     print(f"{color_akhthar}[+] Captured {total_packets.value} packets{normal}")
 if __name__ == "__main__":

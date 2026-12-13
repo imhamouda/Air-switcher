@@ -1,0 +1,13 @@
+import subprocess
+import os 
+color_azrag = "\033[34m"
+color_akhthar = "\033[92m"
+color_idk = "\033[93m"
+color_red = "\033[91m"
+normal = "\033[0m"
+
+def monitor_mode(interface):
+    subprocess.run(["sudo" , "ip" , "link" , "set" , interface , "down"] , check=True)
+    subprocess.run(["sudo" , "iw", "dev" , interface , "set" , "type" , "monitor"] , check=True) 
+    subprocess.run(["sudo" , "ip" , "link" , "set" , interface , "up"], check=True)
+    return f"{color_akhthar}[+] {interface} set to monitor mode\n{normal}"
