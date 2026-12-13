@@ -1,7 +1,7 @@
 ### The AirSwitcher project 
 
 AirSwitcher is a Linux command-line tool for 802.11 (Wi-Fi) frame capture and analysis. It puts a wireless interface into monitor mode and decodes management, control, and data frames in real time 
-its on  v0.1-alpha — actively in development.
+its on  v0.2-alpha — actively in development.
 
 ---
 ### ATTENTION:
