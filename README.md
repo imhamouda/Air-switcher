@@ -28,66 +28,14 @@ its on  v0.1-alpha — actively in development.
 - it visualize the source BSSID and the distination BSSID
 - The sniffer program is made with c++ so fast sniffing with no delay
 - You can return your interface to managed mode with one click
-    
-    ## Installation
-## 0. Install dependencies
 
-### Debian / Ubuntu (slopbuntu) / Linux Mint
-
+### Installation:
 ```bash
-sudo apt update
-sudo apt install -y git cmake build-essential libpcap-dev libssl-dev python3 iw rfkill
+chmod +x AIO.sh
+./AIO.sh
 ```
+*Thats it :)
 
-### Arch Linux , i use arch btw 
-
-```bash
-sudo pacman -Syu
-sudo pacman -S --needed git cmake base-devel libpcap openssl python iw rfkill
-```
-
-Wait dont panic haha these packages are important for my tool to work , well I think some of them are built in the kernel but we need to add them 
-
----
-
-## 1. Clone libtins
-
-### 1. Install libtins , if you have it skip to step 2
-
-AirSwitcher relies on libtins for 802.11 frame parsing. Most distros don't package it, so build it from source:
-
-```bash
-git clone https://github.com/mfontanini/libtins.git
-cd libtins
-mkdir build && cd build
-cmake ../ -DLIBTINS_ENABLE_CXX11=1
-make -j$(nproc)
-sudo make install
-sudo ldconfig
-```
-
-### 2. Clone AirSwitcher
-
-```bash
-git clone https://github.com/imhamouda/Air-switcher.git
-cd Air-switcher 
-```
-
-### 3. Build the ultra fast sniffer 
-
-```bash
-chmod +x build.sh
-./build.sh
-```
-
-This compiles `src/sniffer.cpp` into `build/libsniffer-test.so`.
-
-### 4. Run it by name
-
-```bash
-chmod +x src/main.py
-sudo ln -s "$(pwd)/src/main.py" /usr/local/bin/airswitcher
-```
 ### Some features i may add soon 
 
 - Capture saving in a .cap file
